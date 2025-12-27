@@ -1,9 +1,5 @@
 package be.luxuryoverdosis.baseapp.web.listener;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletContextEvent;
-import javax.servlet.ServletContextListener;
-
 import org.springframework.dao.DataAccessException;
 
 import be.luxuryoverdosis.baseapp.business.service.SpringServiceLocator;
@@ -12,6 +8,9 @@ import be.luxuryoverdosis.framework.base.Config;
 import be.luxuryoverdosis.framework.business.service.BaseSpringServiceLocator;
 import be.luxuryoverdosis.framework.business.service.interfaces.OfficeService;
 import be.luxuryoverdosis.framework.logging.Logging;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
 
 public class AppListener implements ServletContextListener {
 

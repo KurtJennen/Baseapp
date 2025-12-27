@@ -10,9 +10,6 @@ import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
 
-import javax.mail.Session;
-import javax.mail.internet.MimeMessage;
-
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -38,6 +35,8 @@ import be.luxuryoverdosis.framework.mother.UserDTOMother;
 import be.luxuryoverdosis.framework.mother.UserMother;
 import be.luxuryoverdosis.framework.mother.UserRoleMother;
 import be.luxuryoverdosis.framework.web.exception.ServiceException;
+import jakarta.mail.Session;
+import jakarta.mail.internet.MimeMessage;
 
 //Add mysql driver to classpath
 

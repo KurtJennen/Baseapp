@@ -7,7 +7,6 @@ import java.util.Calendar;
 import java.util.HashMap;
 
 import javax.annotation.Resource;
-import javax.mail.internet.MimeMessage;
 
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -43,6 +42,7 @@ import be.luxuryoverdosis.framework.data.wrapperdto.ListUserWrapperDTO;
 import be.luxuryoverdosis.framework.data.wrapperdto.LoginWrapperDTO;
 import be.luxuryoverdosis.framework.logging.Logging;
 import be.luxuryoverdosis.framework.web.exception.ServiceException;
+import jakarta.mail.internet.MimeMessage;
 import net.sf.navigator.menu.MenuRepository;
 
 @Service
