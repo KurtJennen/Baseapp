@@ -33,8 +33,8 @@ public class ListRoleForm extends ListForm {
 		
 		ActionErrors errors = super.validate(mapping, request);
 		
-		if(this.getMethod().equals(BaseWebConstants.UPDATE)) {
-			if(StringUtils.isEmpty(dialogName)) {
+		if(this.getMethod().equals(BaseWebConstants.UPDATE_ROLE)) {
+			if(!StringUtils.hasLength(dialogName)) {
 				errors.add("name", new ActionMessage("errors.required", MessageLocator.getMessage(request, "security.name")));
 				request.setAttribute(BaseWebConstants.ROLE_DIALOG, true);
 			}

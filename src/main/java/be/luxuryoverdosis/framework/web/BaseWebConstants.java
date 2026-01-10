@@ -30,6 +30,7 @@ public class BaseWebConstants {
 	public static final String NEXT = "next";
 	public static final String PREVIOUS = "previous";
 	public static final String UPDATE = "update";
+	public static final String UPDATE_ROLE = "updateRole";
 	public static final String READ = "read";
 	public static final String READ_JOB = "readJob";
 	public static final String READ_EXPORT_USER_JOB = "readExportUserJob";

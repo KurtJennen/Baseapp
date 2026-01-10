@@ -14,7 +14,7 @@ public class BaseRestServiceClient {
 		if(StringUtils.isNotEmpty(authorization)) {
 			httpHeaders.set(HttpHeaders.AUTHORIZATION, authorization);
 		}
-		httpHeaders.setContentType(MediaType.APPLICATION_JSON_UTF8);
+		httpHeaders.setContentType(MediaType.APPLICATION_JSON);
 		
 		return httpHeaders;
 	}

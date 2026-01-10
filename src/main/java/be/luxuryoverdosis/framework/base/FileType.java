@@ -6,4 +6,5 @@ public class FileType {
 	public static final String ODT = ".odt";
 	public static final String PDF = ".pdf";
 	public static final String TXT = ".txt";
+	public static final String ZIP = ".zip";
 }

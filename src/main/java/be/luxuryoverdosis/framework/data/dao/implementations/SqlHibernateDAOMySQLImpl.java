@@ -89,7 +89,7 @@ public class SqlHibernateDAOMySQLImpl extends AbstractHibernateDaoSupport implem
 	public int countJdbc(final String name, final String application) throws DataAccessException {
 		Logging.info(this, "Begin countJdbc");
 		final Object[] paramsSelect = new Object[] {name, application};
-        int count = getJdbcTemplate().queryForObject(Sql.COUNT_BASE_SQL, paramsSelect, Integer.class);
+        int count = getJdbcTemplate().queryForObject(Sql.COUNT_BASE_SQL, Integer.class, paramsSelect);
 		Logging.info(this, "End countJdbc");
 		return count;
 	}

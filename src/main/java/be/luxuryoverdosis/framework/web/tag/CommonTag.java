@@ -67,7 +67,7 @@ public class CommonTag extends BodyTagSupport {
 		try {
 			JspWriter out = pageContext.getOut();
 			
-			Configuration configuration = new Configuration();
+			Configuration configuration = new Configuration(Configuration.VERSION_2_3_34);
 			configuration.setClassForTemplateLoading(this.getClass(), "../../../resources/templates/");
 			configuration.setDefaultEncoding("UTF-8");
 			configuration.setLocale(Locale.US);
