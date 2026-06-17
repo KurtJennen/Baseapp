@@ -18,6 +18,7 @@
        			<value>/be/luxuryoverdosis/resources/properties/rest.properties</value>
        			<value>/be/luxuryoverdosis/resources/properties/security.properties</value>
        			<value>/be/luxuryoverdosis/resources/properties/office.properties</value>
+       			<value>/be/luxuryoverdosis/resources/properties/sftp.properties</value>
     		</list>
     	</property>
 	</bean>
