@@ -360,7 +360,7 @@ public class SqlStartup {
 			"UserUpdate varchar(45) NOT NULL DEFAULT '', " +
 			"DateAdd datetime NOT NULL DEFAULT '0000-00-00', " +
 			"DateUpdate datetime NOT NULL DEFAULT '0000-00-00', " +
-			"Batch_Job_Hdr_Selected_Id int(10) unsigned NOT NULL DEFAULT '0', " +
+			"hostname int(10) unsigned NOT NULL DEFAULT '0', " +
 			"Selected_Id int(10) unsigned NOT NULL DEFAULT '0', " +
 			"PRIMARY KEY (Id), " +
 			"CONSTRAINT JOB_HDR_SELECTED_FK FOREIGN KEY (Batch_Job_Hdr_Selected_Id) REFERENCES batch_job_hdr_selected (Id))";
@@ -370,5 +370,18 @@ public class SqlStartup {
 	
 	public final static String SQL_230320a = "ALTER TABLE base_number MODIFY COLUMN " +
 			"Type varchar(4) NOT NULL DEFAULT ''";
+	
+	public final static String SQL_260617a = "CREATE TABLE base_sftp ( " +
+			"Id int(10) unsigned NOT NULL AUTO_INCREMENT, " +
+			"Version int(10) unsigned NOT NULL DEFAULT '0', " +
+			"UserAdd varchar(45) NOT NULL DEFAULT '', " +
+			"UserUpdate varchar(45) NOT NULL DEFAULT '', " +
+			"DateAdd datetime NOT NULL DEFAULT '0000-00-00', " +
+			"DateUpdate datetime NOT NULL DEFAULT '0000-00-00', " +
+			"Type varchar(45) unsigned NOT NULL DEFAULT '', " +
+			"HostName varchar(45) unsigned NOT NULL DEFAULT '', " +
+			"UserName varchar(45) NOT NULL DEFAULT '', " +
+			"Password varchar(45) NOT NULL DEFAULT '', " +
+			"PRIMARY KEY (Id)";
 	
 }
