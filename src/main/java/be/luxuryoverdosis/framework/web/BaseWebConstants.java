@@ -66,6 +66,7 @@ public class BaseWebConstants {
 	public static final String JOB_LOG_IDS = "jobLogIds";
 	public static final String NUMBER_IDS = "numberIds";
 	public static final String ROLE_IDS = "roleIds";
+	public static final String SFTP_IDS = "sftpIds";
 	public static final String USER_IDS = "userIds";
 	
 	public static final String JOB_NIVEAU = "jobNiveau";

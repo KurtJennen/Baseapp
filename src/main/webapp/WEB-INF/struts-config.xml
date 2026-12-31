@@ -17,6 +17,8 @@
 		<form-bean name="detailDocumentForm" type="be.luxuryoverdosis.framework.web.form.DetailDocumentForm" />
 		<form-bean name="pdfForm" type="be.luxuryoverdosis.framework.web.form.PdfForm" />
 		<form-bean name="keycloakForm" type="be.luxuryoverdosis.framework.web.form.KeycloakForm" />
+		<form-bean name="detailSftpForm" type="be.luxuryoverdosis.framework.web.form.DetailSftpForm" />
+		<form-bean name="listSftpForm" type="be.luxuryoverdosis.framework.web.form.ListSftpForm" />
 	</form-beans>
 	
 	<global-exceptions>
@@ -199,6 +201,30 @@
 				parameter="method">
 				<forward name="failed" path="display.error.form" />
 				<forward name="backUser" path="/listUser.do?method=list" />
+		</action>
+		
+		<action path="/listSftp"
+				name="listSftpForm"
+				validate="true"
+				scope="request"
+				input="display.list.sftp.form"
+				type="be.luxuryoverdosis.framework.web.action.security.ListSftpAction"
+				parameter="method">
+				<forward name="failed" path="display.error.form" />
+				<forward name="list" path="/listSftp.do?method=list" />
+				<forward name="create" path="/detailSftp.do?method=create" />
+				<forward name="read" path="/detailSftp.do?method=read" />
+		</action>
+		<action path="/detailSftp"
+				name="detailSftpForm"
+				validate="true"
+				scope="request"
+				input="display.detail.sftp.form"
+				type="be.luxuryoverdosis.framework.web.action.security.DetailSftpAction"
+				parameter="method">
+				<forward name="failed" path="display.error.form" />
+				<forward name="list" path="/listSftp.do?method=list" />
+				<forward name="read" path="/detailSftp.do?method=read" />
 		</action>
 	</action-mappings>
 

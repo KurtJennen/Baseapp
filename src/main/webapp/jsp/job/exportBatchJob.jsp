@@ -6,6 +6,9 @@
 	<lo:button image="cog.png" method="create${param.name}Job" key="${param.cogKey}"></lo:button>
 </c:if>
 <lo:button image="table_delete.png" method="delete${param.name}Job" key="button.delete"></lo:button>
+<c:if test="${param.uploadVisible == true}">
+	<lo:button image="arrow_up.png" method="upload${param.name}File" key="button.upload"></lo:button>
+</c:if>
 <hr />
 <jsp:include page="listBatchJobColumns.jsp">
 	<jsp:param value="${param.id}" name="id"/>

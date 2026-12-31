@@ -15,6 +15,7 @@ import org.apache.struts.upload.FormFile;
 import org.springframework.http.MediaType;
 
 import be.luxuryoverdosis.framework.BaseConstants;
+import be.luxuryoverdosis.framework.business.enumeration.SftpTypeEnum;
 import be.luxuryoverdosis.framework.business.query.SearchSelect;
 import be.luxuryoverdosis.framework.business.service.BaseSpringServiceConstants;
 import be.luxuryoverdosis.framework.business.service.BaseSpringServiceLocator;
@@ -157,6 +158,18 @@ public class ListUserAction extends AjaxAction {
 		
 		return actionRedirect;
 	}
+	
+    public void uploadExportUserFile(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Logging.info(this, "Begin uploadFile");
+        
+        ListUserForm listUserForm = (ListUserForm) form;
+        
+        int jobInstanceId = listUserForm.getSelectedIdsExportUserJob()[0];
+        
+        getJobService().sftpUpload(jobInstanceId, SftpTypeEnum.TEST);
+        
+        Logging.info(this, "End uploadFile");
+    }
 	
 	public ActionForward ajaxList(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		Logging.info(this, "Begin Ajax");
