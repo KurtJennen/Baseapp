@@ -64,6 +64,7 @@ $(document).ready(function() {
 				<jsp:param value="ExportUser" name="name"/>
 				<jsp:param value="true" name="cogVisible"/>
 				<jsp:param value="button.export" name="cogKey"/>
+				<jsp:param value="true" name="uploadVisible"/>
 			</jsp:include>
 		</div>
 		<div id="tab3">

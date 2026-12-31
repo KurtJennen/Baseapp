@@ -43,6 +43,18 @@
 				<arg key="security.name" />
 			</field>
 		</form>
+		
+		<form name="detailSftpForm">
+			<field property="hostName" depends="required">
+				<arg key="sftp.hostname" />
+			</field>
+			<field property="userName" depends="required">
+				<arg key="sftp.username" />
+			</field>
+			<field property="password" depends="required">
+				<arg key="sftp.password" />
+			</field>
+		</form>
 	
 		<form name="detailUserForm">
 			<field property="name" depends="required">

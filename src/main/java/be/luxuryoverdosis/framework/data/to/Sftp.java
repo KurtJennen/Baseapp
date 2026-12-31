@@ -40,8 +40,17 @@ public class Sftp extends BaseTO {
 	@Column(name="Password")
 	private String encryptedPassword;
 	
+	@Column(name="InFolder")
+	private String inFolder;
+	
+	@Column(name="OutFolder")
+	private String outFolder;
+	
 	public SftpTypeEnum getType() {
 		return type;
+	}
+	public String getTypeAsKey() {
+		return type.getCodeAsKey();
 	}
 	public void setType(SftpTypeEnum type) {
 		this.type = type;
@@ -64,6 +73,18 @@ public class Sftp extends BaseTO {
 	public void setEncryptedPassword(String encryptedPassword) {
 		this.encryptedPassword = encryptedPassword;
 	}
+	public String getInFolder() {
+		return inFolder;
+	}
+	public void setInFolder(String inFolder) {
+		this.inFolder = inFolder;
+	}
+	public String getOutFolder() {
+		return outFolder;
+	}
+	public void setOutFolder(String outFolder) {
+		this.outFolder = outFolder;
+	}
 
 	public static final class Queries {
 		public static final String SELECT_SFTPS = "from Sftp s "
@@ -75,9 +96,11 @@ public class Sftp extends BaseTO {
 		public static final String SELECT_SFTPS_DTO = "select new be.luxuryoverdosis.framework.data.dto.SftpDTO( "
 				+ "s.id, "
 				+ "s.type, "
-				+ "s.hostname, "
+				+ "s.hostName, "
 				+ "s.userName, "
-				+ "s.password "
+				+ "s.encryptedPassword, "
+				+ "s.inFolder, "
+				+ "s.outFolder "
 				+ ") "
 				+ "from Sftp s ";
 				

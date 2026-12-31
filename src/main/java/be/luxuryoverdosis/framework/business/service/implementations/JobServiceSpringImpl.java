@@ -1,7 +1,5 @@
 package be.luxuryoverdosis.framework.business.service.implementations;
 
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -9,17 +7,17 @@ import java.util.Iterator;
 
 import javax.annotation.Resource;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.jcraft.jsch.ChannelSftp;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.SftpException;
 
 import be.luxuryoverdosis.framework.BaseConstants;
 import be.luxuryoverdosis.framework.base.tool.BlobTool;
 import be.luxuryoverdosis.framework.business.enumeration.JobStatusEnum;
+import be.luxuryoverdosis.framework.business.enumeration.SftpTypeEnum;
 import be.luxuryoverdosis.framework.business.service.interfaces.JobLogService;
 import be.luxuryoverdosis.framework.business.service.interfaces.JobService;
 import be.luxuryoverdosis.framework.business.service.interfaces.SftpService;
@@ -40,12 +38,12 @@ import be.luxuryoverdosis.framework.logging.Logging;
 
 @Service
 public class JobServiceSpringImpl implements JobService {
-    @Value("${sftp.hostname}")
-    private String hostname;
-    @Value("${sftp.user}")
-    private String user;
-    @Value("${sftp.password}")
-    private String password;
+//    @Value("${sftp.hostname}")
+//    private String hostname;
+//    @Value("${sftp.user}")
+//    private String user;
+//    @Value("${sftp.password}")
+//    private String password;
     
 	@Resource
 	private JobHibernateDAO jobHibernateDAO;
@@ -141,17 +139,25 @@ public class JobServiceSpringImpl implements JobService {
     }
 
     @Transactional(readOnly=true)
-    public void sftpUpload(int jobInstanceId, String destination) throws JSchException, SftpException {
+    public void sftpUpload(final int jobInstanceId, final SftpTypeEnum type) throws JSchException, SftpException {
         Logging.info(this, "Begin sftpUpload");
         
         Job job = produceJob(jobInstanceId);
-        InputStream inputStream = new ByteArrayInputStream(job.getFileData());
-        
-        ChannelSftp channelSftp = sftpService.connect(hostname, user, password);
-        sftpService.upload(channelSftp, inputStream, destination);
+        sftpService.upload(type, job, StringUtils.EMPTY);
         
         Logging.info(this, "End sftpUpload");
     }
+    
+    @Transactional(readOnly=true)
+    public void sftpUpload(final int jobInstanceId, final SftpTypeEnum type, final String subFolder) throws JSchException, SftpException {
+        Logging.info(this, "Begin sftpUpload");
+        
+        Job job = produceJob(jobInstanceId);
+        sftpService.upload(type, job, subFolder);
+        
+        Logging.info(this, "End sftpUpload");
+    }
+
     
     private Job produceJob(int jobInstanceId) {	
 		Job job = null;

@@ -15,6 +15,7 @@ import org.apache.struts.upload.FormFile;
 import org.springframework.http.MediaType;
 
 import be.luxuryoverdosis.framework.BaseConstants;
+import be.luxuryoverdosis.framework.business.enumeration.SftpTypeEnum;
 import be.luxuryoverdosis.framework.business.query.SearchSelect;
 import be.luxuryoverdosis.framework.business.service.BaseSpringServiceConstants;
 import be.luxuryoverdosis.framework.business.service.BaseSpringServiceLocator;
@@ -22,7 +23,6 @@ import be.luxuryoverdosis.framework.business.service.interfaces.BatchJobInstance
 import be.luxuryoverdosis.framework.business.service.interfaces.BatchService;
 import be.luxuryoverdosis.framework.business.service.interfaces.JobService;
 import be.luxuryoverdosis.framework.business.service.interfaces.SearchService;
-import be.luxuryoverdosis.framework.business.service.interfaces.SftpService;
 import be.luxuryoverdosis.framework.data.dto.BatchJobInstanceDTO;
 import be.luxuryoverdosis.framework.data.dto.FileDTO;
 import be.luxuryoverdosis.framework.logging.Logging;
@@ -159,12 +159,14 @@ public class ListUserAction extends AjaxAction {
 		return actionRedirect;
 	}
 	
-    public void uploadFile(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws Exception {
+    public void uploadExportUserFile(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) throws Exception {
         Logging.info(this, "Begin uploadFile");
         
         ListUserForm listUserForm = (ListUserForm) form;
         
-        int jobInstanceId = listUserForm.getSelectedIdsImportUserJob()[0];
+        int jobInstanceId = listUserForm.getSelectedIdsExportUserJob()[0];
+        
+        getJobService().sftpUpload(jobInstanceId, SftpTypeEnum.TEST);
         
         Logging.info(this, "End uploadFile");
     }
@@ -227,10 +229,6 @@ public class ListUserAction extends AjaxAction {
 	private BatchJobInstanceService getBatchJobInstanceService() {
 		return BaseSpringServiceLocator.getBean(BatchJobInstanceService.class);
 	}
-	
-    private SftpService getSftpService() {
-        return BaseSpringServiceLocator.getBean(SftpService.class);
-    }
 	
 	private SearchSelect getSearchSelect() {
 		return (SearchSelect)BaseSpringServiceLocator.getBean(BaseSpringServiceConstants.SEARCH_USER);

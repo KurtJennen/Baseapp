@@ -376,12 +376,14 @@ public class SqlStartup {
 			"Version int(10) unsigned NOT NULL DEFAULT '0', " +
 			"UserAdd varchar(45) NOT NULL DEFAULT '', " +
 			"UserUpdate varchar(45) NOT NULL DEFAULT '', " +
-			"DateAdd datetime NOT NULL DEFAULT '0000-00-00', " +
-			"DateUpdate datetime NOT NULL DEFAULT '0000-00-00', " +
-			"Type varchar(45) unsigned NOT NULL DEFAULT '', " +
-			"HostName varchar(45) unsigned NOT NULL DEFAULT '', " +
+			"DateAdd datetime NOT NULL, " +
+			"DateUpdate datetime NOT NULL, " +
+			"Type varchar(45) NOT NULL DEFAULT '', " +
+			"HostName varchar(45) NOT NULL DEFAULT '', " +
 			"UserName varchar(45) NOT NULL DEFAULT '', " +
 			"Password varchar(45) NOT NULL DEFAULT '', " +
-			"PRIMARY KEY (Id)";
+			"InFolder text, " +
+			"OutFolder text, " +
+			"PRIMARY KEY (Id))";
 	
 }
