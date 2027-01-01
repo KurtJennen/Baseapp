@@ -19,13 +19,13 @@ public class MessageManager {
 		String fmt_locale = (String) Config.getInstance().getValue(javax.servlet.jsp.jstl.core.Config.FMT_LOCALE);
 		Locale locale = null;
 		if(fmt_locale.length() == 2) {
-			locale = new Locale(fmt_locale.substring(0, 2));
+			locale = Locale.of(fmt_locale.substring(0, 2));
 		}
 		if(fmt_locale.length() == 5) {
-			locale = new Locale(fmt_locale.substring(0, 2), fmt_locale.substring(3, 5));
+			locale = Locale.of(fmt_locale.substring(0, 2), fmt_locale.substring(3, 5));
 		}
 		if(fmt_locale.length() == 8) {
-			locale = new Locale(fmt_locale.substring(0, 2), fmt_locale.substring(3, 5), fmt_locale.substring(6, 8));
+			locale = Locale.of(fmt_locale.substring(0, 2), fmt_locale.substring(3, 5), fmt_locale.substring(6, 8));
 		}
 		if(locale == null) {
 			locale = Locale.getDefault();
